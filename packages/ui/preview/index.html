@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TidyTrace preview</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { display: flex; flex-direction: column; }
+  .pv-bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; background: #181818; border-bottom: 1px solid #333; font-size: 12px; }
+  .pv-bar button { background: #2d2d2d; border: 1px solid #3c3c3c; border-radius: 4px; padding: 3px 8px; }
+  .pv-bar button:hover { background: #37373d; }
+  #root { flex: 1; min-height: 0; }
+</style>
+</head>
+<body>
+<div class="pv-bar" id="fixtures"><strong style="align-self:center;margin-right:6px">TidyTrace preview · paste anywhere or pick a sample:</strong></div>
+<div id="root"></div>
+<script src="preview.js"></script>
+</body>
+</html>

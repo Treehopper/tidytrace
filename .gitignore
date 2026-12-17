@@ -1,0 +1,6 @@
+node_modules/
+dist/
+packages/*/dist/
+*.vsix
+.vscode-test/
+.DS_Store

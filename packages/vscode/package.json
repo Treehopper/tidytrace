@@ -1,0 +1,73 @@
+{
+  "name": "tidytrace",
+  "displayName": "TidyTrace",
+  "description": "Tidy up Java and JavaScript stack traces from the clipboard: collapse framework frames, fix escaping, read Grafana JSON log lines and show the root cause.",
+  "version": "0.2.0",
+  "publisher": "tidytrace",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Treehopper/tidytrace"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "java",
+    "javascript",
+    "react",
+    "angular",
+    "stack trace",
+    "stacktrace",
+    "exception",
+    "spring",
+    "grafana",
+    "log"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tidytrace.tidyClipboard",
+        "title": "Tidy Clipboard",
+        "category": "TidyTrace"
+      },
+      {
+        "command": "tidytrace.tidySelection",
+        "title": "Tidy Selection",
+        "category": "TidyTrace"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tidytrace.tidySelection",
+          "when": "editorHasSelection",
+          "group": "z_tidytrace"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TidyTrace",
+      "properties": {
+        "tidytrace.ownPackages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "markdownDescription": "Package prefixes of your own code, e.g. `com.acme`. When empty, every package that isn't a known framework or library counts as your code."
+        },
+        "tidytrace.frameworkPackages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "markdownDescription": "Extra package prefixes to collapse like framework code, e.g. a shared in-house library."
+        }
+      }
+    }
+  }
+}
